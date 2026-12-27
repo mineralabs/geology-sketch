@@ -20,8 +20,9 @@
       (function () {
         var phone = Math.min(screen.width, screen.height) < 600 || innerWidth < 600;
         var asked = new URLSearchParams(location.search).get('exercise');
-        if (location.hash.indexOf('#x=') === 0 || (asked && !(phone && asked === 'fold-and-fault.json'))) return;
-        history.replaceState(null, '', phone ? '?exercise=what-happened-first.json' : '?exercise=fold-and-fault.json');
+        if (location.hash.indexOf('#x=') === 0 || (asked && asked !== 'what-happened-first.json' && !(phone && asked.indexOf('fold-and-fault.json') === 0))) return;
+        history.replaceState(null, '', phone ? '?exercise=what-happened-first.json%3Fv%3D4' : '?exercise=fold-and-fault.json%3Fv%3D4');
+        // The number goes up when an exercise changes, so that nobody is given a copy their browser kept.
         // Once it has been read, the address goes back to the plain one, so that a copied link suits whoever opens it.
         window.plainAddress = true;
       })();
