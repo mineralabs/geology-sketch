@@ -14,9 +14,9 @@
     <meta property="og:image:height" content="627" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:," />
-    <!-- With no exercise named in the address, open the one kept beside this page. -->
+    <!-- With no exercise named in the address, open one kept beside this page: on a phone, one that needs no drawing. -->
     <script>
-      if (!new URLSearchParams(location.search).get('exercise') && !location.hash.startsWith('#x=')) history.replaceState(null, '', '?exercise=fold-and-fault.json');
+      if (!new URLSearchParams(location.search).get('exercise') && !location.hash.startsWith('#x=')) history.replaceState(null, '', innerWidth < 700 || (matchMedia('(pointer: coarse)').matches && innerHeight < 600) ? '?exercise=what-happened-first.json' : '?exercise=fold-and-fault.json');
     </script>
     <style>
 /* Geology Sketch: everything inside the element the module is mounted on.
