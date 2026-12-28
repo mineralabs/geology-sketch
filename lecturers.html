@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Geology Sketch for lecturers</title>
+    <meta name="description" content="Six geology exercises your class can do in a browser. Free, with nothing to install, and each one marks itself." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mineralabs.github.io/geology-sketch/lecturers.html" />
+    <meta property="og:title" content="Geology Sketch for lecturers" />
+    <meta property="og:description" content="Six geology exercises your class can do in a browser. Free, with nothing to install, and each one marks itself." />
+    <meta property="og:image" content="https://mineralabs.github.io/geology-sketch/preview.png" />
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef0f3;
+        --panel: #fbfbfc;
+        --ink: #18202b;
+        --muted: #566173;
+        --line: #d3d8e0;
+        --accent: #2c49b8;
+        --on-accent: #ffffff;
+        --good: #1d7a45;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12161c;
+          --panel: #1a2029;
+          --ink: #e7ebf1;
+          --muted: #9aa5b6;
+          --line: #313a48;
+          --accent: #a3b6ff;
+          --on-accent: #10172b;
+          --good: #7fd6a2;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 1.0625rem/1.55 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      main, footer { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      header { padding: 56px 0 36px; }
+      h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
+      h1 { font-size: clamp(2rem, 5vw, 2.75rem); letter-spacing: -0.02em; }
+      h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+      h3 { font-size: 1.25rem; }
+      p { margin: 0; }
+      a { color: var(--accent); }
+      .lead { max-width: 40em; margin-top: 14px; font-size: 1.1875rem; color: var(--muted); }
+      section { padding: 44px 0 0; }
+      section > p, section > ol, section > ul { max-width: 42em; }
+      ol.steps, ul.plain { margin: 16px 0 0; padding-left: 1.4em; }
+      .steps li, .plain li { margin-top: 10px; padding-left: 4px; }
+      .steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+      .exercises { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+      .exercise { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+      /* The pictures are of white paper, whatever the theme. */
+      .picture { display: block; height: 264px; padding: 12px; border-bottom: 1px solid var(--line); background: #ffffff; }
+      .picture img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      /* This one is of the 3D view, and carries on into its sky. */
+      #order-1 .picture { padding: 0; background: #8f9db2; }
+      .words { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 18px 20px 16px; }
+      dl { margin: 0; font-size: 0.9375rem; }
+      dl div { display: flex; gap: 10px; margin-top: 4px; }
+      dt { flex: 0 0 5.2em; color: var(--muted); }
+      dd { margin: 0; }
+      .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+      button, .button {
+        min-height: 40px;
+        padding: 8px 15px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button:hover, .button:hover { border-color: var(--accent); }
+      button.main { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .said { color: var(--good); font-size: 0.9375rem; }
+      .by-hand { width: 100%; height: 9em; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; }
+      code { padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); font-size: 0.9em; overflow-wrap: anywhere; }
+      .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      footer { padding-top: 48px; padding-bottom: 48px; color: var(--muted); font-size: 0.9375rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Geology Sketch for lecturers</h1>
+        <p class="lead">Six exercises your class can do in a browser. They are free, there is nothing to install and no account to make, and each one marks itself.</p>
+      </header>
+
+      <ul class="exercises">
+        <li class="exercise" id="order-1">
+          <a class="picture" href="./?exercise=order-1.json" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="pictures/order-1.png" alt="A block of folded and faulted beds under an unconformity, with a letter on each event." loading="lazy" /></a>
+          <div class="words">
+            <h3>The order of events</h3>
+            <p>Turn a block of faulted, folded and eroded rock, and put the events that made it in order.</p>
+            <dl>
+              <div><dt>Practises</dt><dd>Cross-cutting relationships, superposition, unconformities</dd></div>
+              <div><dt>Works on</dt><dd>Computer, tablet or phone</dd></div>
+            </dl>
+            <div class="buttons">
+              <button type="button" class="main" data-copy="order-1" data-what="words">Copy instructions</button>
+              <button type="button" data-copy="order-1" data-what="link">Copy link</button>
+              <a class="button" href="./?exercise=order-1.json" target="_blank" rel="noopener">Try it<span class="unseen">: The order of events, in a new tab</span></a>
+            </div>
+            <p class="said" role="status"></p>
+          </div>
+        </li>
+        <li class="exercise" id="block-1">
+          <a class="picture" href="./?exercise=block-1.json" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="pictures/block-1.png" alt="Four blocks of tilted beds, each cut by faults or not, lettered A to D." loading="lazy" /></a>
+          <div class="words">
+            <h3>Which block?</h3>
+            <p>Choose which of four blocks a geological map is the top of.</p>
+            <dl>
+              <div><dt>Practises</dt><dd>Seeing a map in three dimensions, tilted fault blocks</dd></div>
+              <div><dt>Works on</dt><dd>Laptop or tablet</dd></div>
+            </dl>
+            <div class="buttons">
+              <button type="button" class="main" data-copy="block-1" data-what="words">Copy instructions</button>
+              <button type="button" data-copy="block-1" data-what="link">Copy link</button>
+              <a class="button" href="./?exercise=block-1.json" target="_blank" rel="noopener">Try it<span class="unseen">: Which block?, in a new tab</span></a>
+            </div>
+            <p class="said" role="status"></p>
+          </div>
+        </li>
+        <li class="exercise" id="section-1">
+          <a class="picture" href="./?exercise=section-1.json" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="pictures/section-1.png" alt="A blank section with four drill holes on it and dips marked in purple." loading="lazy" /></a>
+          <div class="words">
+            <h3>Draw a section</h3>
+            <p>Draw a section through folded beds and one fault, from a map and four drill hole logs.</p>
+            <dl>
+              <div><dt>Practises</dt><dd>Cross sections, projecting dips, folds and faults</dd></div>
+              <div><dt>Works on</dt><dd>Laptop or tablet</dd></div>
+            </dl>
+            <div class="buttons">
+              <button type="button" class="main" data-copy="section-1" data-what="words">Copy instructions</button>
+              <button type="button" data-copy="section-1" data-what="link">Copy link</button>
+              <a class="button" href="./?exercise=section-1.json" target="_blank" rel="noopener">Try it<span class="unseen">: Draw a section, in a new tab</span></a>
+            </div>
+            <p class="said" role="status"></p>
+          </div>
+        </li>
+        <li class="exercise" id="logs-1">
+          <a class="picture" href="./?exercise=logs-1.json" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="pictures/logs-1.png" alt="Four drill hole logs side by side, in shale, sandstone, limestone and gneiss." loading="lazy" /></a>
+          <div class="words">
+            <h3>Correlate the logs</h3>
+            <p>Tie the same contacts across four drill holes, and find where a fault lies between them.</p>
+            <dl>
+              <div><dt>Practises</dt><dd>Correlation, marker beds, spotting a fault in logs</dd></div>
+              <div><dt>Works on</dt><dd>Laptop or tablet</dd></div>
+            </dl>
+            <div class="buttons">
+              <button type="button" class="main" data-copy="logs-1" data-what="words">Copy instructions</button>
+              <button type="button" data-copy="logs-1" data-what="link">Copy link</button>
+              <a class="button" href="./?exercise=logs-1.json" target="_blank" rel="noopener">Try it<span class="unseen">: Correlate the logs, in a new tab</span></a>
+            </div>
+            <p class="said" role="status"></p>
+          </div>
+        </li>
+        <li class="exercise" id="measure-1">
+          <a class="picture" href="./?exercise=measure-1.json" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="pictures/measure-1.png" alt="A plan of three drill holes, a planned hole and a section line." loading="lazy" /></a>
+          <div class="words">
+            <h3>Measure a bed</h3>
+            <p>Work out a bed’s strike, dip, apparent dip and true thickness, and how deep the next hole will meet it.</p>
+            <dl>
+              <div><dt>Practises</dt><dd>The three-point problem, true and apparent dip</dd></div>
+              <div><dt>Works on</dt><dd>Laptop or tablet</dd></div>
+            </dl>
+            <div class="buttons">
+              <button type="button" class="main" data-copy="measure-1" data-what="words">Copy instructions</button>
+              <button type="button" data-copy="measure-1" data-what="link">Copy link</button>
+              <a class="button" href="./?exercise=measure-1.json" target="_blank" rel="noopener">Try it<span class="unseen">: Measure a bed, in a new tab</span></a>
+            </div>
+            <p class="said" role="status"></p>
+          </div>
+        </li>
+        <li class="exercise" id="drill-1">
+          <a class="picture" href="./?exercise=drill-1.json" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="pictures/drill-1.png" alt="A blank section with one old drill hole and a fault at the ground." loading="lazy" /></a>
+          <div class="words">
+            <h3>Drill for a coal seam</h3>
+            <p>Find a hidden seam on both sides of a fault with 1,050 m of drilling, starting from the log of one old hole.</p>
+            <dl>
+              <div><dt>Practises</dt><dd>Planning holes, working to a budget, interpreting logs</dd></div>
+              <div><dt>Works on</dt><dd>Laptop or tablet</dd></div>
+            </dl>
+            <div class="buttons">
+              <button type="button" class="main" data-copy="drill-1" data-what="words">Copy instructions</button>
+              <button type="button" data-copy="drill-1" data-what="link">Copy link</button>
+              <a class="button" href="./?exercise=drill-1.json" target="_blank" rel="noopener">Try it<span class="unseen">: Drill for a coal seam, in a new tab</span></a>
+            </div>
+            <p class="said" role="status"></p>
+          </div>
+        </li>
+      </ul>
+
+      <section>
+        <h2>Use one with a class</h2>
+        <ol class="steps">
+          <li><strong>Try it yourself</strong>, and press <strong>Reveal</strong> to see the answer and the marking.</li>
+          <li><strong>Copy the instructions</strong> and paste them into an assignment on your course page, in Moodle, Canvas or whatever you use. They have the link in them and tell students what to do. Let the assignment take files that end in <code>.json</code>.</li>
+          <li><strong>Students do the exercise</strong>, press <strong>Save</strong>, and upload the file it gives them.</li>
+          <li><strong>See how the class did.</strong> Download their files into one folder and open them together in GeoChem Explorer, the free program these exercises are made with: Geology Sketch, then <strong>More</strong>, <strong>Teaching exercise</strong>, <strong>Class results</strong>, <strong>Choose a folder</strong>. It shows every student’s marks and what the class found hardest, and saves the marks as a table for a spreadsheet.</li>
+        </ol>
+        <p style="margin-top: 14px">In Moodle, untick <strong>Download submissions in folders</strong> before you download the files, so that they land in one folder.</p>
+      </section>
+
+      <section>
+        <h2>Make your own</h2>
+        <p style="margin-top: 14px"><a href="https://github.com/mineralabs/Geochem_Explorer_Releases/releases/latest">Download GeoChem Explorer</a>, for Windows or a Mac with Apple silicon. Open Geology Sketch from the Geological Models tab, then draw your own geology or pick a ready-made model under <strong>More</strong>. <strong>Teaching exercise</strong>, also under <strong>More</strong>, turns it into any of the kinds above.</p>
+        <p style="margin-top: 12px"><strong>Copy student link</strong> there makes a link to give your class. If the <strong>Link</strong> box is empty, type <code>https://mineralabs.github.io/geology-sketch/</code> in it first.</p>
+      </section>
+
+      <section>
+        <h2>Good to know</h2>
+        <ul class="plain">
+          <li><strong>Use them for practice, not for marks that count.</strong> The page does the marking, so the answer is inside it, and a student who goes looking can find it.</li>
+          <li><strong>Students’ work stays with them.</strong> The page sends their names and drawings nowhere. They are on the student’s own device and in the file they save.</li>
+          <li><strong>The page keeps nothing.</strong> A student who closes it without pressing Save starts again.</li>
+          <li><strong>These six will not change.</strong> A better version will be a new exercise with its own link, so one you have set stays as you set it.</li>
+          <li><strong>The ground is made up.</strong> None of it is a real place.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>© 2026 Mineralabs</footer>
+    <script>
+      (function () {
+        var handouts = {"order-1":{"link":"https://mineralabs.github.io/geology-sketch/?exercise=order-1.json","text":"Geology exercise: put the events in order\n\n1. Open this link in a web browser, on a computer, a tablet or a phone. There is nothing to install.\nhttps://mineralabs.github.io/geology-sketch/?exercise=order-1.json\n2. Type your name in the Name box at the top.\n3. Put the events in the order they happened. If you are stuck, press Hint.\n4. Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\n5. Upload that file here.\n\nThe page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.","html":"\u003cp>\u003cstrong>Geology exercise: put the events in order\u003c/strong>\u003c/p>\u003col>\u003cli>Open \u003ca href=\"https://mineralabs.github.io/geology-sketch/?exercise=order-1.json\">the exercise\u003c/a> in a web browser, on a computer, a tablet or a phone. There is nothing to install.\u003c/li>\u003cli>Type your name in the Name box at the top.\u003c/li>\u003cli>Put the events in the order they happened. If you are stuck, press Hint.\u003c/li>\u003cli>Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\u003c/li>\u003cli>Upload that file here.\u003c/li>\u003c/ol>\u003cp>The page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.\u003c/p>"},"block-1":{"link":"https://mineralabs.github.io/geology-sketch/?exercise=block-1.json","text":"Geology exercise: which block does the map belong to?\n\n1. Open this link in a web browser, on a laptop or a tablet. There is nothing to install.\nhttps://mineralabs.github.io/geology-sketch/?exercise=block-1.json\n2. Type your name in the Name box at the top.\n3. Choose the block that the map belongs to. If you are stuck, press Hint.\n4. Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\n5. Upload that file here.\n\nThe page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.","html":"\u003cp>\u003cstrong>Geology exercise: which block does the map belong to?\u003c/strong>\u003c/p>\u003col>\u003cli>Open \u003ca href=\"https://mineralabs.github.io/geology-sketch/?exercise=block-1.json\">the exercise\u003c/a> in a web browser, on a laptop or a tablet. There is nothing to install.\u003c/li>\u003cli>Type your name in the Name box at the top.\u003c/li>\u003cli>Choose the block that the map belongs to. If you are stuck, press Hint.\u003c/li>\u003cli>Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\u003c/li>\u003cli>Upload that file here.\u003c/li>\u003c/ol>\u003cp>The page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.\u003c/p>"},"section-1":{"link":"https://mineralabs.github.io/geology-sketch/?exercise=section-1.json","text":"Geology exercise: draw a geological section\n\n1. Open this link in a web browser, on a laptop or a tablet. There is nothing to install.\nhttps://mineralabs.github.io/geology-sketch/?exercise=section-1.json\n2. Type your name in the Name box at the top.\n3. Draw the section. If you are stuck, press Hint.\n4. Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\n5. Upload that file here.\n\nThe page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.","html":"\u003cp>\u003cstrong>Geology exercise: draw a geological section\u003c/strong>\u003c/p>\u003col>\u003cli>Open \u003ca href=\"https://mineralabs.github.io/geology-sketch/?exercise=section-1.json\">the exercise\u003c/a> in a web browser, on a laptop or a tablet. There is nothing to install.\u003c/li>\u003cli>Type your name in the Name box at the top.\u003c/li>\u003cli>Draw the section. If you are stuck, press Hint.\u003c/li>\u003cli>Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\u003c/li>\u003cli>Upload that file here.\u003c/li>\u003c/ol>\u003cp>The page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.\u003c/p>"},"logs-1":{"link":"https://mineralabs.github.io/geology-sketch/?exercise=logs-1.json","text":"Geology exercise: correlate the logs\n\n1. Open this link in a web browser, on a laptop or a tablet. There is nothing to install.\nhttps://mineralabs.github.io/geology-sketch/?exercise=logs-1.json\n2. Type your name in the Name box at the top.\n3. Tie each contact to the same contact in the next hole, and mark where a fault lies. If you are stuck, press Hint.\n4. Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\n5. Upload that file here.\n\nThe page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.","html":"\u003cp>\u003cstrong>Geology exercise: correlate the logs\u003c/strong>\u003c/p>\u003col>\u003cli>Open \u003ca href=\"https://mineralabs.github.io/geology-sketch/?exercise=logs-1.json\">the exercise\u003c/a> in a web browser, on a laptop or a tablet. There is nothing to install.\u003c/li>\u003cli>Type your name in the Name box at the top.\u003c/li>\u003cli>Tie each contact to the same contact in the next hole, and mark where a fault lies. If you are stuck, press Hint.\u003c/li>\u003cli>Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\u003c/li>\u003cli>Upload that file here.\u003c/li>\u003c/ol>\u003cp>The page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.\u003c/p>"},"measure-1":{"link":"https://mineralabs.github.io/geology-sketch/?exercise=measure-1.json","text":"Geology exercise: measure a bed from three drill holes\n\n1. Open this link in a web browser, on a laptop or a tablet. There is nothing to install.\nhttps://mineralabs.github.io/geology-sketch/?exercise=measure-1.json\n2. Type your name in the Name box at the top.\n3. Work out each number you are asked for. If you are stuck, press Hint.\n4. Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\n5. Upload that file here.\n\nThe page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.","html":"\u003cp>\u003cstrong>Geology exercise: measure a bed from three drill holes\u003c/strong>\u003c/p>\u003col>\u003cli>Open \u003ca href=\"https://mineralabs.github.io/geology-sketch/?exercise=measure-1.json\">the exercise\u003c/a> in a web browser, on a laptop or a tablet. There is nothing to install.\u003c/li>\u003cli>Type your name in the Name box at the top.\u003c/li>\u003cli>Work out each number you are asked for. If you are stuck, press Hint.\u003c/li>\u003cli>Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\u003c/li>\u003cli>Upload that file here.\u003c/li>\u003c/ol>\u003cp>The page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.\u003c/p>"},"drill-1":{"link":"https://mineralabs.github.io/geology-sketch/?exercise=drill-1.json","text":"Geology exercise: drill for a section\n\n1. Open this link in a web browser, on a laptop or a tablet. There is nothing to install.\nhttps://mineralabs.github.io/geology-sketch/?exercise=drill-1.json\n2. Type your name in the Name box at the top.\n3. Drill your holes, then draw the section. If you are stuck, press Hint.\n4. Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\n5. Upload that file here.\n\nThe page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.","html":"\u003cp>\u003cstrong>Geology exercise: drill for a section\u003c/strong>\u003c/p>\u003col>\u003cli>Open \u003ca href=\"https://mineralabs.github.io/geology-sketch/?exercise=drill-1.json\">the exercise\u003c/a> in a web browser, on a laptop or a tablet. There is nothing to install.\u003c/li>\u003cli>Type your name in the Name box at the top.\u003c/li>\u003cli>Drill your holes, then draw the section. If you are stuck, press Hint.\u003c/li>\u003cli>Press Save when you have finished. This saves a file with a name that ends in .json, usually in your Downloads folder.\u003c/li>\u003cli>Upload that file here.\u003c/li>\u003c/ol>\u003cp>The page does not keep your work, so press Save before you close it. Reveal shows the answer and your mark: leave it until you have finished, because your file says if you change your work after that.\u003c/p>"}};
+        document.addEventListener('click', function (event) {
+          var button = event.target.closest('button[data-copy]');
+          if (!button) return;
+          var given = handouts[button.dataset.copy];
+          var words = button.dataset.what === 'words';
+          var card = button.closest('.exercise');
+          var said = card.querySelector('.said');
+          var old = card.querySelector('.by-hand');
+          if (old) old.remove();
+          said.textContent = '';
+          var text = words ? given.text : given.link;
+          var done = function () { said.textContent = words ? 'Copied. Paste it on your course page.' : 'Link copied.'; };
+          var byHand = function () {
+            var box = document.createElement('textarea');
+            box.className = 'by-hand';
+            box.readOnly = true;
+            box.value = text;
+            box.setAttribute('aria-label', words ? 'The instructions' : 'The link');
+            said.before(box);
+            box.select();
+            said.textContent = 'Copy it from the box: Ctrl+C, or ⌘C on a Mac.';
+          };
+          var plain = function () { return navigator.clipboard.writeText(text).then(done); };
+          if (!navigator.clipboard) return byHand();
+          // As a web page's text as well, so that it arrives on a course page as a list with a link to press.
+          var rich = words && window.ClipboardItem
+            ? navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([given.html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]).then(done)
+            : Promise.reject();
+          rich.catch(plain).catch(byHand);
+        });
+      })();
+    </script>
+  </body>
+</html>
